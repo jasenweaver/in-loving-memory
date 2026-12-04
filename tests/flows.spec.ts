@@ -71,8 +71,8 @@ test('homepage loads assets, fits viewport and passes targeted accessibility sca
  const errors:string[]=[]
  page.on('pageerror',error=>errors.push(error.message))
  await page.goto('/')
- await expect(page.getByRole('heading',{level:1})).toContainText('live forever')
- const hero=page.getByAltText('Sunlight over a garden memorial with cream roses and a bronze plaque')
+ await expect(page.getByRole('heading',{level:1})).toContainText('A story that lives on.')
+ const hero=page.getByAltText('Bronze memorial plaque on dark granite beside ivory flowers and a candle')
  await expect.poll(()=>hero.evaluate(img=>(img as HTMLImageElement).naturalWidth)).toBeGreaterThan(0)
  expect(await page.evaluate(()=>document.documentElement.scrollWidth)).toBeLessThanOrEqual(page.viewportSize()!.width)
  const results=await new AxeBuilder({page}).withTags(['wcag2a','wcag2aa','wcag21aa','wcag22aa']).analyze()

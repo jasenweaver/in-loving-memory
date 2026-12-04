@@ -1,6 +1,6 @@
 import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {Link} from 'react-router-dom'
-import {ArrowUpRight,BookOpen,Flower2,Image as ImageIcon,Leaf,MapPin,QrCode,Search,Sprout,X} from 'lucide-react'
+import {ArrowUpRight,BookOpen,Flower2,Image as ImageIcon,Leaf,MapPin,QrCode,Search,X} from 'lucide-react'
 import QRCode from 'qrcode'
 import {asset,type Memorial} from './data'
 
@@ -10,7 +10,7 @@ export function Img({name,alt,className='',eager=false}:{name:string;alt:string;
 export function Portrait({m,eager=false}:{m:Memorial;eager?:boolean}){
   return m.portrait?<Img className="portrait" name={m.portrait} alt={'Illustrative portrait for '+m.name} eager={eager}/>:<div className="portrait initials" aria-label={'Monogram for '+m.name}>{m.name.split(' ').filter(s=>s!=='&').slice(0,2).map(s=>s[0]).join('')}</div>
 }
-export function Brand(){return <Link className="brand" to="/" aria-label="In Loving Memory home"><span className="brand-icon"><Sprout size={22}/></span><span>In Loving Memory <small>DIGITAL MEMORIALS</small></span></Link>}
+export function Brand(){return <Link className="brand" to="/" aria-label="In Loving Memory home"><img className="brand-mark" src={import.meta.env.BASE_URL+'favicon.svg'} alt=""/><span>In Loving Memory</span></Link>}
 export function ButtonLink({to,children,secondary=false}:{to:string;children:ReactNode;secondary?:boolean}){
   return <Link className={'button'+(secondary?' secondary':'')} to={to}>{children}</Link>
 }

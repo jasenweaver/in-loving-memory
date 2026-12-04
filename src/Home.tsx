@@ -1,5 +1,5 @@
 import {Link,useNavigate} from 'react-router-dom'
-import {ArrowUpRight,Flower2,Heart,Leaf,MapPin,QrCode,Quote,ScanLine,ShieldCheck,Sprout} from 'lucide-react'
+import {ArrowUpRight,BookOpen,ChevronRight,Flower2,Heart,Leaf,MapPin,Play,QrCode,Quote,ScanLine,Sprout} from 'lucide-react'
 import {featured,catalog,money} from './data'
 import {ButtonLink,Img,Lookup,MemorialCard,Steps} from './ui'
 
@@ -15,11 +15,46 @@ export function FAQ(){return <div className="faq">{faqs.map(([q,a])=><details ke
 export default function Home(){
  const nav=useNavigate()
  return <>
-  <section className="hero"><div className="wrap hero-grid">
-    <div className="hero-copy"><span className="eyebrow hero-tag"><span/> A PLACE TO REMEMBER</span><h1>Their story deserves to <em>live forever.</em></h1><p>Preserve the memories, celebrate their life, and give the people who love them a place to come back to.</p><div className="actions"><ButtonLink to="/create">Create a memorial</ButtonLink><ButtonLink to="/find" secondary>Find a loved one</ButtonLink></div><div className="hero-note"><ShieldCheck size={17}/> Free to start <span>·</span> Share with family <span>·</span> No account needed to visit</div></div>
-    <div className="hero-visual"><Img name="hero.webp" alt="Sunlight over a garden memorial with cream roses and a bronze plaque" eager/><Link className="hero-float" to="/memorial/samuel-whitaker"><span className="line-icon"><ScanLine size={23}/></span><span><strong>From a place to a story</strong><small>Open Samuel’s sample memorial</small></span><ArrowUpRight size={19}/></Link></div>
-  </div></section>
-  <section className="search-band"><div className="wrap"><div><span className="eyebrow"><MapPin size={15}/> THE MEMORIAL DIRECTORY</span><h2>Find a loved one</h2></div><Lookup onSubmit={q=>nav('/find?q='+encodeURIComponent(q))}/></div></section>
+  <section className="hero">
+    <div className="hero-stage">
+      <div className="hero-art">
+        <div className="hero-art-frame">
+          <Img className="hero-image" name="bronze-tribute.webp" alt="Bronze memorial plaque on dark granite beside ivory flowers and a candle" eager/>
+          <span className="plaque-name" aria-hidden="true">Samuel Whitaker</span>
+          <img className="plaque-code" src={import.meta.env.BASE_URL+'samuel-whitaker-qr.png'} alt="Scannable QR code for Samuel Whitaker’s memorial"/>
+          <span className="plaque-caption" aria-hidden="true">Scan to remember</span>
+        </div>
+      </div>
+      <div className="wrap hero-content">
+        <div className="hero-copy">
+          <span className="eyebrow hero-tag"><span/> DIGITAL MEMORIALS & GRAVESITE CARE</span>
+          <h1>A lasting tribute.<br/><em>A story that lives on.</em></h1>
+          <p>Bring their story to life with photos, memories, and a QR plaque. Help family find their resting place and send flowers from wherever they are.</p>
+          <div className="actions">
+            <ButtonLink to="/create"><QrCode size={19}/> Create a memorial</ButtonLink>
+            <ButtonLink to="/how" secondary><Play size={17}/> See how it works</ButtonLink>
+          </div>
+        </div>
+        <Link className="hero-sample" to="/memorial/samuel-whitaker?tab=qr">
+          <ScanLine size={25}/><span><strong>Try a memorial QR</strong><small>Open Samuel’s memorial</small></span><ChevronRight size={17}/>
+        </Link>
+      </div>
+    </div>
+    <div className="wrap hero-services">
+      {[
+        {Icon:QrCode,to:'/plaques',name:'QR memorial plaques',copy:'Connect a physical marker to a digital memorial.'},
+        {Icon:BookOpen,to:'/memorial/samuel-whitaker',name:'Obituaries & tributes',copy:'Explore photos, milestones, and shared memories.'},
+        {Icon:MapPin,to:'/memorial/samuel-whitaker?tab=location',name:'Gravesite mapping',copy:'Explore a sample cemetery map and burial location.'},
+        {Icon:Flower2,to:'/flowers',name:'Send flowers',copy:'Arrange flowers for a visit or an annual occasion.'},
+      ].map(({Icon,to,name,copy})=><Link to={to} key={to} className="hero-service"><Icon size={34} strokeWidth={1.45}/><div><h2>{name}</h2><p>{copy}</p></div><ChevronRight className="service-chevron" size={16}/></Link>)}
+    </div>
+  </section>
+  <section className="search-band" aria-labelledby="memorial-search-heading">
+    <div className="wrap">
+      <h2 id="memorial-search-heading"><span/> Find a memorial <span/></h2>
+      <Lookup onSubmit={q=>nav('/find?q='+encodeURIComponent(q))}/>
+    </div>
+  </section>
   <section className="section wrap"><div className="section-head"><span className="eyebrow">HOW IT WORKS</span><h2>From a life remembered<br/>to a story shared.</h2></div><Steps/></section>
   <section className="section stone"><div className="wrap split"><div className="split-photo"><Img name="plaque.webp" alt="Illustrative bronze memorial plaque on light stone"/></div><div><span className="eyebrow"><QrCode size={16}/> QR MEMORIAL PLAQUES</span><h2>One scan brings their story closer.</h2><p>A small plaque connects the place you visit to the photos, voices, and stories you carry with you. Try a real code before designing one of your own.</p><div className="actions"><ButtonLink to="/plaques">Explore plaques</ButtonLink><ButtonLink to="/memorial/samuel-whitaker?tab=qr" secondary>Try a sample QR</ButtonLink></div></div></div></section>
   <section className="section wrap"><div className="section-head section-row"><div><span className="eyebrow">FEATURED MEMORIALS</span><h2>Lives worth remembering.</h2><p>See how families might tell their stories. Every profile here is fictional.</p></div><Link className="text-link" to="/find">Browse all memorials <ArrowUpRight size={17}/></Link></div><div className="grid three">{featured.slice(0,3).map(m=><MemorialCard key={m.id} m={m}/>)}</div></section>
